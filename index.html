@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Loja de Roupas - StyleWear</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <h1>StyleWear</h1>
+  <nav>
+    <a href="#">Home</a>
+    <a href="Roupas.html">Roupas</a>
+    <a href="#">Promoções</a>
+    <a href="#">Entrar</a>
+    <a href="#">Contato</a>
+  </nav>
+</header>
+
+<main>
+  <h2>Produtos em Destaque</h2>
+  <div class="products" id="products-list">
+    <!-- Produtos serão inseridos pelo JS -->
+  </div>
+</main>
+
+<div class="cart" id="cart-btn">
+  Carrinho (<span id="cart-count">0</span>) - R$ <span id="cart-total">0,00</span>
+</div>
+
+<!-- Modal Carrinho -->
+<div class="modal" id="cart-modal">
+  <div class="modal-content">
+    <button class="close-btn" id="close-cart">&times;</button>
+    <h3>Seu Carrinho</h3>
+    <div id="cart-items">
+      <!-- Itens do carrinho -->
+    </div>
+    <div class="total">
+      Total: R$ <span id="modal-cart-total">0,00</span>
+    </div>
+     <button class="checkout-btn" id="checkout-btn">Finalizar Compra</button>
+  </div>
+</div>
+
+<footer>
+  &copy; 2025 StyleWear - Todos os direitos reservados
+</footer>
+
+<script>
+  // Produtos disponíveis
+  const products = [
+    {
+      id: 1,
+      name: 'Camiseta Básica ',
+      price: 49.90,
+      img: 'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=600&q=80'
+    },
+    {
+      id: 2,
+      name: 'Jaqueta Jeans Masculina',
+      price: 199.90,
+      img: 'https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=600&q=80'
+    },
+    {
+      id: 3,
+      name: 'Vestido Floral',
+      price: 129.90,
+      img: 'https://plus.unsplash.com/premium_photo-1668443421054-e158683b8084?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=387'
+    },
+    {
+      id: 4,
+      name: 'Calça Jeans Skinny',
+      price: 149.90,
+      img: 'https://plus.unsplash.com/premium_photo-1674828601362-afb73c907ebe?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=453'
+    },
+    {
+      id: 5,
+      name: 'Blusa de Tricô Feminina',
+      price: 89.90,
+      img: 'https://images.unsplash.com/photo-1637527032130-3ee8b11d0cfc?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=386'
+    },
+    {
+    id: 6,
+      name: 'moletom',
+      price: 120.00,
+      img:'https://images.unsplash.com/photo-1548724942-d27d7ff46913?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8d29tYW4lMjBpbiUyMGhvb2RpZXxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&q=60&w=500'
+    },
+
+    
+    
+  ];
+
+  // Estado do carrinho
+  let cart = [];
+
+  // Formatar preço para real
+  function formatPrice(value) {
+    return value.toFixed(2).replace('.', ',');
+  }
+
+  // Renderizar produtos
+  function renderProducts() {
+    const container = document.getElementById('products-list');
+    container.innerHTML = '';
+    products.forEach(prod => {
+      const card = document.createElement('div');
+      card.className = 'product-card';
+
+      card.innerHTML = `
+        <img src="${prod.img}" alt="${prod.name}" />
+        <div class="product-info">
+          <h3>${prod.name}</h3>
+          <p class="price">R$ ${formatPrice(prod.price)}</p>
+          <button class="add-to-cart" data-id="${prod.id}">Adicionar ao carrinho</button>
+        </div>
+      `;
+
+      container.appendChild(card);
+    });
+  }
+
+  // Atualizar contador e total do carrinho
+  function updateCartDisplay() {
+    const countEl = document.getElementById('cart-count');
+    const totalEl = document.getElementById('cart-total');
+    const modalTotalEl = document.getElementById('modal-cart-total');
+
+    const totalQuantity = cart.reduce((acc, item) => acc + item.quantity, 0);
+    const totalPrice = cart.reduce((acc, item) => acc + item.quantity * item.price, 0);
+
+    countEl.textContent = totalQuantity;
+    totalEl.textContent = formatPrice(totalPrice);
+    modalTotalEl.textContent = formatPrice(totalPrice);
+  }
+
+   // Função para remover produto do carrinho
+    function removeFromCart(id) {
+        cart = cart.filter(item => item.id !== id);
+        renderCartItems();
+        updateCartDisplay();
+    }
+
+    // Renderizar itens no modal do carrinho
+    function renderCartItems() {
+    const cartItemsContainer = document.getElementById('cart-items');
+    cartItemsContainer.innerHTML = '';
+
+    if (cart.length === 0) {
+      cartItemsContainer.innerHTML = '<p>Seu carrinho está vazio.</p>';
+      return;
+    }
+
+    cart.forEach(item => {
+      const itemDiv = document.createElement('div');
+      itemDiv.className = 'cart-item';
+
+      itemDiv.innerHTML = `
+        <div><strong>${item.name}</strong></div>
+        <div class="cart-item-quantity">
+          <button class="qty-btn" data-action="decrease" data-id="${item.id}">-</button>
+          <span>${item.quantity}</span>
+          <button class="qty-btn" data-action="increase" data-id="${item.id}">+</button>
+        </div>
+       <div class="cart-item-details">
+          <div>R$ ${formatPrice(item.price * item.quantity)}</div>
+          <button class="remove-item-btn" data-id="${item.id}">🗑️</button>
+       </div>
+      `;
+
+      cartItemsContainer.appendChild(itemDiv);
+    });
+
+    // Adicionar eventos para os botões de quantidade
+    document.querySelectorAll('.qty-btn').forEach(button => {
+      button.addEventListener('click', e => {
+        const id = parseInt(button.dataset.id);
+        const action = button.dataset.action;
+        const item = cart.find(i => i.id === id);
+
+        if (action === 'increase') {
+          item.quantity++;
+        } else if (action === 'decrease') {
+          item.quantity--;
+          if (item.quantity === 0) {
+            cart = cart.filter(i => i.id !== id);
+          }
+        }
+        renderCartItems();
+        updateCartDisplay();
+      });
+    });
+      // Adicionar eventos para o botão de exclusão
+        document.querySelectorAll('.remove-item-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                const id = parseInt(button.dataset.id);
+                removeFromCart(id); // Chama a nova função
+            });
+        });
+    }
+
+  
+  // Adicionar produto ao carrinho
+  function addToCart(id) {
+    const product = products.find(p => p.id === id);
+    const existing = cart.find(item => item.id === id);
+    if (existing) {
+      existing.quantity++;
+    } else {
+      cart.push({...product, quantity: 1});
+    }
+    updateCartDisplay();
+  }
+
+  // Eventos
+  document.addEventListener('DOMContentLoaded', () => {
+    renderProducts();
+    updateCartDisplay();
+
+    // Botões adicionar ao carrinho
+    document.getElementById('products-list').addEventListener('click', e => {
+      if (e.target.classList.contains('add-to-cart')) {
+        const id = parseInt(e.target.dataset.id);
+        addToCart(id);
+      }
+    });
+
+    // Mostrar/ocultar modal carrinho
+    const cartBtn = document.getElementById('cart-btn');
+    const cartModal = document.getElementById('cart-modal');
+    const closeCartBtn = document.getElementById('close-cart');
+
+    cartBtn.addEventListener('click', () => {
+      cartModal.classList.add('active');
+      renderCartItems();
+      
+    });
+
+    closeCartBtn.addEventListener('click', () => {
+      cartModal.classList.remove('active');
+    });
+
+    // Fechar modal clicando fora do conteúdo
+    cartModal.addEventListener('click', (e) => {
+      if (e.target === cartModal) {
+        cartModal.classList.remove('active');
+      }
+      
+    });
+  });
+</script>
+
+</body>
+</html>

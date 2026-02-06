@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Promoções - StyleWear</title>
+</head>
+<body>
+<header>
+    <h1>StyleWear</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="Roupas.html">Roupas</a>
+        <a href="promocoes.html" class="active">Promoções</a>
+        <a href="#">Entrar</a>
+        <a href="#">Contato</a>
+    </nav>
+</header>
+
+<div class="container">
+    <aside class="filtro-sidebar">
+        
+        <h2>Promoções</h2>
+        <p>Produtos com desconto especial</p>
+    </aside>
+
+    <main class="lista-produtos" id="lista-promocoes">
+        <!-- produtos em promoção-->
+         
+    </main>
+</div>
+
+<!--carrinho-->
+<div class="cart" id="cart-btn">
+    Carrinho (<span id="cart-count">0</span> - R$<span id="cart-total">0,00</span>
+</div>
+
+<div class="modal" id="cart-modal">
+    <div class="modal-content">
+        <button class="close-btn" id="close-cart">&times;</button>
+        <h3>Seu Carrinho</h3>
+        <div id="cart-items"></div>
+        <div class="total">Total: R$<span id="modal-cart-total">0,00</span></div>
+    </div>
+</div>
+
+<footer>
+    &copy;2025 StyleWear - Todos os direitos reservados
+</footer>
+
+<script src="js/promocoes.js"></script>
+<script src="js/carrinho.js"></script>
+
+</body>
+</html>

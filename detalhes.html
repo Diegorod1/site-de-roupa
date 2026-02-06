@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detalhes do Produto</title>
+  <link rel="stylesheet" href="css/detalhes.css">
+</head>
+<body>
+
+<div id="toast-notification" class="toast">
+  <span id="toast-icon"></span>
+  <span id="toast-message"></span>
+</div>
+
+<header>
+  <h1>StyleWear</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="Roupas.html">Roupas</a>
+    <a href="#">Promoções</a>
+    <a href="#">Entrar</a>
+    <a href="#">Contato</a>
+  </nav>
+</header>
+
+<main class="produto-detalhes">
+
+  <img id="produto-img" src="" alt="Imagem do produto">
+
+  <div class="info">
+    <h2 id="produto-nome"></h2>
+    <p><strong>Preço:</strong> <span id="produto-preco"></span></p>
+    <p><strong>Tamanho:</strong> <span id="produto-tamanho"></span></p>
+    <p><strong>Categoria:</strong> <span id="produto-categoria"></span></p>
+    <p><strong>Material:</strong> Algodão Premium</p>
+
+    <p><strong>Cores disponíveis:</strong></p>
+    <div class="cores">
+        <span class="cor" style="background: black"></span>
+        <span class="cor" style="background: white; border: 1px solid #aaa;"></span>
+        <span class="cor" style="background: #ff6f61"></span>
+    </div>
+
+    <p><strong>Descrição:</strong></p>
+    <p id="produto-descricao" class="descricao">
+      Produto com qualidade premium, resistente, confortável e ideal para uso diário.
+    </p>
+
+    <p><strong>Avaliação:</strong> ⭐⭐⭐⭐⭐ (4.8)</p>
+
+     <p><strong>Quantidade:</strong></p>
+    <input type="number" id="quantidade" min="1" value="1" class="input-qtd">
+
+    <button id="add-cart-btn">Adicionar ao Carrinho</button>
+
+    <p class="entrega"><strong>Entrega estimada:</strong> 3 a 7 dias úteis</p>
+  </div>
+
+</main>
+
+<section class="relacionados"> <h2>Produtos Relacionados</h2> <div class="relacionados-grid">
+  <div class="item-rel">
+    <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80" alt="">
+    <p>Camiseta Oversized</p>
+    <span>R$ 69,90</span>
+  </div>
+
+  <div class="item-rel">
+    <img src="https://images.unsplash.com/photo-1583743814966-8936f5b8e1f3?auto=format&fit=crop&w=600&q=80" alt="">
+    <p>Moltemo Ziper</p>
+    <span>R$ 189,90</span>
+  </div>
+
+  <div class="item-rel">
+    <img src="https://images.unsplash.com/photo-1604176354204-926873f2c4f6?auto=format&fit=crop&w=600&q=80" alt="">
+    <p>Calça Moletom</p>
+    <span>R$ 119,90</span>
+  </div>
+  </div>
+  </section>
+
+<section class="avaliacoes">
+  <h2>Avaliações dos Clientes</h2>
+
+  <div class="comentario">
+    <h4>⭐ 5.0 – Maria S.</h4>
+    <p>“Material excelente, muito confortável. Chegou antes do prazo!”</p>
+  </div>
+
+  <div class="comentario">
+    <h4>⭐ 4.8 – João P.</h4>
+    <p>“Ótima qualidade pelo preço. Recomendo demais.”</p>
+  </div>
+
+  <div class="comentario">
+    <h4>⭐ 4.9 – Camila R.</h4>
+    <p>“Ficou perfeito no corpo! Vou comprar mais cores.”</p>
+  </div>
+</section>
+
+<!-- GARANTIAS -->
+<section class="garantias">
+  <div class="g-item">
+    <h3>✔ Compra Segura</h3>
+    <p>Ambiente 100% protegido e criptografado.</p>
+  </div>
+
+  <div class="g-item">
+    <h3>✔ Troca Garantida</h3>
+    <p>Você pode trocar em até 30 dias.</p>
+  </div>
+
+  <div class="g-item">
+    <h3>✔ Suporte Rápido</h3>
+    <p>Atendimento via WhatsApp e E-mail.</p>
+  </div>
+</section>
+
+<div class="cart" id="cart-btn">
+  Carrinho (<span id="cart-count">0</span>) - R$ <span id="cart-total">0,00</span>
+</div>
+
+<!-- Modal Carrinho -->
+<div class="modal" id="cart-modal">
+  <div class="modal-content">
+    <button class="close-btn" id="close-cart">&times;</button>
+    <h3>Seu Carrinho</h3>
+    <div id="cart-items">
+      <!-- Itens do carrinho -->
+    </div>
+    <div class="total">
+      Total: R$ <span id="modal-cart-total">0,00</span>
+    </div>
+    <button class="checkout-btn" id="checkout-btn">Finalizar Compra</button>
+  </div>
+</div>
+
+
+<footer>
+  &copy; 2025 StyleWear - Todos os direitos reservados
+</footer>
+
+<script src="js/carrinho.js"></script>
+<script src="js/detalhes.js"></script>
+
+</body>
+</html>

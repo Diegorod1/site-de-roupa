@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Roupas - StyleWear</title>
+  <link rel="stylesheet" href="css/roupas.css" />
+</head>
+<body>
+<header>
+  <h1>StyleWear</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="Roupas.html" class="active">Roupas</a>
+    <a href="#">Promoções</a>
+    <a href="#">Entrar</a>
+    <a href="#">Contato</a>
+  </nav>
+</header>
+
+<div class="container">
+  <aside class="filtro-sidebar">
+    <h2>Filtros</h2>
+
+    <div class="filtro-grupo">
+      <h3>Categoria</h3>
+      <label><input type="checkbox" name="categoria" value="camiseta"> Camiseta</label><br>
+      <label><input type="checkbox" name="categoria" value="calca"> Calça</label><br>
+      <label><input type="checkbox" name="categoria" value="vestido"> Vestido</label><br>
+      <label><input type="checkbox" name="categoria" value="moletom"> Jaqueta / Moletom</label><br>
+    </div>
+
+    <div class="filtro-grupo">
+      <h3>Tamanho</h3>
+      <label><input type="checkbox" name="tamanho" value="P"> P</label><br>
+      <label><input type="checkbox" name="tamanho" value="M"> M</label><br>
+      <label><input type="checkbox" name="tamanho" value="G"> G</label><br>
+    </div>
+
+    <div class="filtro-grupo">
+      <h3>Preço máximo (R$)</h3>
+      <input type="range" id="filtro-preco" min="10" max="1000" value="1000" step="10" />
+      <span id="preco-valor">1000</span>
+    </div>
+
+    <button id="aplicar-filtros">Aplicar Filtros</button>
+  </aside>
+
+  <main class="lista-produtos" id="lista-produtos">
+    <!-- Produtos serão inseridos dinamicamente -->
+  </main>
+</div>
+
+<!-- Carrinho -->
+<div class="cart" id="cart-btn">
+  Carrinho (<span id="cart-count">0</span>) - R$ <span id="cart-total">0,00</span>
+</div>
+
+<!-- Modal Carrinho -->
+<div class="modal" id="cart-modal">
+  <div class="modal-content">
+    <button class="close-btn" id="close-cart">&times;</button>
+    <h3>Seu Carrinho</h3>
+    <div id="cart-items">
+      <!-- Itens do carrinho -->
+    </div>
+    <div class="total">
+      Total: R$ <span id="modal-cart-total">0,00</span>
+    </div>
+  </div>
+</div>
+
+<footer>
+  &copy; 2025 StyleWear - Todos os direitos reservados
+</footer>
+
+<script src="js/scripts.js"></script>
+<script src="js/carrinho.js"></script>
+</body>
+</html>

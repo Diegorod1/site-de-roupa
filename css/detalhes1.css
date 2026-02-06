@@ -1,0 +1,129 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: #f5f5f5;
+    color: #333;
+}
+
+/* Fundo com textura */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url("https://png.pngtree.com/thumb_back/fh260/background/20231108/pngtree-detailed-view-of-white-fabric-texture-image_13792238.png") no-repeat center center;
+    background-size: cover;
+    opacity: 0.4;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* HEADER */
+header {
+    background: #222;
+    color: white;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+header h1 {
+    letter-spacing: 2px;
+}
+
+nav a {
+    color: white;
+    margin-left: 20px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #ff6f61;
+}
+
+/* CONTAINER DO PRODUTO */
+.produto-container {
+    margin-top: 140px;
+    max-width: 1100px;
+    display: flex;
+    gap: 40px;
+    padding: 40px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* IMG */
+.img-box img {
+    width: 450px;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+/* INFO */
+.info-box h2 {
+    margin-bottom: 15px;
+    font-size: 2rem;
+    border-bottom: 2px solid #ff6f61;
+    display: inline-block;
+    padding-bottom: 4px;
+}
+
+.info-box p {
+    margin-bottom: 12px;
+    font-size: 1.1rem;
+}
+
+/* BOTÃO */
+.add-cart-btn {
+    margin-top: 20px;
+    background: #ff6f61;
+    border: none;
+    color: white;
+    padding: 14px 35px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: 600;
+    transition: background 0.3s ease;
+}
+
+.add-cart-btn:hover {
+    background: #e55b50;
+}
+
+/* FOOTER */
+footer {
+    background: #222;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    margin-top: 40px;
+}
+
+/* RESPONSIVO */
+@media (max-width: 850px) {
+    .produto-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .img-box img {
+        width: 100%;
+    }
+}
